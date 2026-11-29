@@ -1,0 +1,9 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Redireciona todas as requisições para index.php
+# exceto arquivos e pastas reais (assets, imagens, etc.)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

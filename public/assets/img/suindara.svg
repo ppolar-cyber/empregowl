@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112" fill="none" role="img" aria-label="EmpregOWL — suindara">
+
+  <!-- Heart-shaped facial disc (suindara / barn owl) -->
+  <path d="M50 104 C38 93 14 74 14 46 C14 31 24 21 35 23 C42 24 47 29 50 33 C53 29 58 24 65 23 C76 21 86 31 86 46 C86 74 62 93 50 104 Z"
+        fill="#F2F5FA" stroke="#1B1F23" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Center ridge where heart halves meet -->
+  <path d="M50 33 L50 54" stroke="#1B1F23" stroke-width="1" opacity="0.12" stroke-linecap="round"/>
+
+  <!-- Left eye — small, dark (suindara characteristic) -->
+  <circle cx="36" cy="45" r="4.5" fill="#1B1F23"/>
+
+  <!-- Right eye -->
+  <circle cx="64" cy="45" r="4.5" fill="#1B1F23"/>
+
+  <!-- Beak — small, downward -->
+  <path d="M47 53 L50 61 L53 53" fill="none" stroke="#1B1F23"
+        stroke-width="1.5" stroke-linejoin="round" opacity="0.45"/>
+
+</svg>

@@ -1,0 +1,185 @@
+/* ============================================================
+   CONECTA EMPREGO — Onboarding CSS
+   ============================================================ */
+
+/* ── Wrapper geral ──────────────────────────────────────────── */
+.onboarding-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fb 100%);
+  display: flex; flex-direction: column;
+}
+
+.onboarding-wrap {
+  flex: 1; display: flex; align-items: center;
+  justify-content: center; padding: 2rem 1rem;
+}
+
+.onboarding-card {
+  background: #fff; border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(10,102,194,.12);
+  width: 100%; max-width: 560px;
+  padding: 2.5rem 2.5rem 2rem;
+  position: relative; overflow: hidden;
+}
+
+/* Faixa decorativa no topo */
+.onboarding-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0a66c2, #10b981);
+}
+
+/* ── Progresso ──────────────────────────────────────────────── */
+.progress-wrap { margin-bottom: 2rem; }
+
+.progress-info {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: .6rem;
+}
+.progress-label { font-size: .8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; }
+.progress-count { font-size: .8rem; font-weight: 700; color: var(--primary); }
+
+.progress-bar {
+  height: 6px; background: #e5e7eb; border-radius: 99px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, #0a66c2, #10b981);
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Cabeçalho do step ──────────────────────────────────────── */
+.step-header { margin-bottom: 1.75rem; }
+.step-emoji  { font-size: 2.2rem; display: block; margin-bottom: .6rem; }
+.step-title  { font-size: 1.5rem; font-weight: 800; line-height: 1.2; margin-bottom: .4rem; }
+.step-hint   { font-size: .9rem; color: var(--text-muted); }
+
+/* ── Conteúdo do step ───────────────────────────────────────── */
+.step-body { min-height: 140px; }
+
+/* ── Navegação ──────────────────────────────────────────────── */
+.step-nav {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 2rem; gap: 1rem;
+}
+.step-nav .btn { min-width: 120px; }
+
+/* ── Opções de escolha única (radio visual) ─────────────────── */
+.option-list { display: flex; flex-direction: column; gap: .6rem; }
+.option-item { position: relative; }
+.option-item input[type="radio"],
+.option-item input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; }
+
+.option-label {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .85rem 1.1rem; border-radius: 10px;
+  border: 2px solid var(--border); background: #fff;
+  cursor: pointer; font-size: .95rem; font-weight: 500;
+  transition: all .18s ease; user-select: none;
+}
+.option-label:hover { border-color: var(--primary); background: var(--primary-light); }
+.option-icon { font-size: 1.2rem; flex-shrink: 0; }
+.option-check {
+  margin-left: auto; width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0; transition: all .18s;
+}
+
+.option-item input:checked + .option-label {
+  border-color: var(--primary); background: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(10,102,194,.12);
+}
+.option-item input:checked + .option-label .option-check {
+  background: var(--primary); border-color: var(--primary);
+}
+.option-item input:checked + .option-label .option-check::after {
+  content: '✓'; color: #fff; font-size: .7rem; font-weight: 700;
+}
+
+/* Grid de checkboxes (habilidades, disponibilidade) */
+.option-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
+.option-grid .option-label { flex-direction: column; text-align: center; padding: .75rem .5rem; font-size: .85rem; gap: .35rem; }
+.option-grid .option-icon { font-size: 1.5rem; }
+.option-grid .option-check { display: none; }
+
+/* Escolaridade — checkboxes em lista */
+.escolaridade-list { display: flex; flex-direction: column; gap: .5rem; }
+.escolaridade-list .option-label { border-radius: 8px; }
+
+/* ── Experiências dinâmicas ─────────────────────────────────── */
+.exp-list { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1rem; }
+.exp-item {
+  background: #f8f9fa; border: 1px solid var(--border);
+  border-radius: 10px; padding: 1rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .6rem;
+  position: relative;
+}
+.exp-item .full-col { grid-column: 1 / -1; }
+.exp-remove {
+  position: absolute; top: .6rem; right: .6rem;
+  background: none; border: none; cursor: pointer;
+  color: var(--danger); font-size: 1.1rem; line-height: 1;
+  padding: .2rem;
+}
+
+.btn-add-item {
+  background: none; border: 2px dashed var(--border);
+  border-radius: 10px; padding: .75rem; width: 100%;
+  color: var(--text-muted); font-size: .9rem; font-weight: 500;
+  cursor: pointer; transition: all .18s;
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+}
+.btn-add-item:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+/* ── Salário ────────────────────────────────────────────────── */
+.salary-input-wrap { position: relative; }
+.salary-prefix {
+  position: absolute; left: .9rem; top: 50%; transform: translateY(-50%);
+  font-weight: 600; color: var(--text-muted); pointer-events: none;
+}
+.salary-input { padding-left: 2.8rem !important; font-size: 1.2rem !important; font-weight: 700 !important; }
+.salary-suggestions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.salary-chip {
+  padding: .35rem .8rem; border-radius: 99px; font-size: .82rem; font-weight: 500;
+  border: 1.5px solid var(--border); background: #fff; cursor: pointer;
+  transition: all .15s; color: var(--text-muted);
+}
+.salary-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+/* ── Declaração final ───────────────────────────────────────── */
+.declaration-box {
+  background: #fffbeb; border: 2px solid #f59e0b;
+  border-radius: 12px; padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.declaration-text { font-size: .9rem; font-style: italic; color: #78350f; line-height: 1.6; }
+
+.declaration-check-wrap {
+  display: flex; align-items: flex-start; gap: .75rem;
+  background: #fff; border: 2px solid var(--border);
+  border-radius: 10px; padding: 1rem; margin-top: .75rem;
+  cursor: pointer; transition: border-color .18s;
+}
+.declaration-check-wrap:has(input:checked) { border-color: var(--success); background: #f0fdf4; }
+.declaration-check-wrap input { width: 20px; height: 20px; accent-color: var(--success); margin-top: .1rem; flex-shrink: 0; cursor: pointer; }
+.declaration-check-wrap label { font-size: .9rem; font-weight: 500; cursor: pointer; }
+
+/* ── Animações de step ──────────────────────────────────────── */
+@keyframes stepIn  { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes stepOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-24px); } }
+.step-animate-in  { animation: stepIn  .28s ease both; }
+.step-animate-out { animation: stepOut .2s  ease both; }
+
+/* ── Tela de conclusão ──────────────────────────────────────── */
+.success-wrap { text-align: center; padding: 1rem 0; }
+.success-icon { font-size: 4rem; display: block; margin-bottom: 1rem; animation: pop .4s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.success-title { font-size: 1.6rem; font-weight: 800; margin-bottom: .5rem; }
+
+/* ── Responsivo ─────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .onboarding-card { padding: 1.75rem 1.25rem 1.5rem; }
+  .option-grid { grid-template-columns: repeat(2, 1fr); }
+  .exp-item    { grid-template-columns: 1fr; }
+  .step-nav .btn { min-width: auto; flex: 1; }
+}
